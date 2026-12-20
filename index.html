@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Birthday, Cutie</title>
+<meta name="claude:search" content="An interactive birthday story in four short chapters, set in a starry pink night sky with butterflies. Glowing dust swirls together into a cake and a heart; the viewer blows out the candles, swipes to cut the cake, and sees photos pegged to a clothesline. It opens with butterflies painting a portrait and ends with a letter in a sealed envelope. Like an animated birthday card or e-card with particle effects and music.">
+<meta name="description" content="A little story I made for you. Open it with the sound on.">
+<meta property="og:title" content="Happy Birthday, Cutie">
+<meta property="og:description" content="A little story I made for you. Open it with the sound on.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0b2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fsky" aria-hidden="true"></canvas>
+<div class="cloud-far" aria-hidden="true"><i class="cl f1"></i><i class="cl f2"></i></div>
+<canvas id="paint" role="img" aria-label="A portrait of Priyanka, painted by butterflies"></canvas>
+<div class="clouds" aria-hidden="true">
+  <i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><i class="cl c4"></i><i class="cl c5"></i><i class="cl c6"></i>
+</div>
+<canvas id="stage" role="img" aria-label="Glowing dust and butterflies that come together into pictures"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<p id="whisper" class="whisper">a few butterflies have something to show you…</p>
+
+<header id="title" class="title">
+  <p class="t-eyebrow">Happy Birthday</p>
+  <h1 class="name">
+    <svg id="nameSvg" class="name-svg" viewBox="0 0 640 170" role="img" aria-label="Priyanka">
+      <defs>
+        <linearGradient id="nameFill" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.55" stop-color="#ffe3f1"/>
+          <stop offset="1" stop-color="#ffc4e1"/>
+        </linearGradient>
+        <clipPath id="nameWipe"><rect id="wipeRect" x="0" y="0" width="0" height="170"/></clipPath>
+      </defs>
+      <g clip-path="url(#nameWipe)">
+        <text class="name-text name-fill" x="320" y="122" text-anchor="middle">Priyanka</text>
+        <text id="nameStroke" class="name-text name-stroke" x="320" y="122" text-anchor="middle">Priyanka</text>
+      </g>
+    </svg>
+  </h1>
+  <p class="name-sub">to my favourite person in the whole world</p>
+</header>
+
+<svg id="pen" class="pen" viewBox="-24 -24 48 48" aria-hidden="true">
+  <defs><radialGradient id="wg2" cx="30%" cy="40%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffb3d9"/><stop offset="1" stop-color="#e07ab3"/></radialGradient></defs>
+  <g class="wing wing-r"><path d="M0,-1 C5,-17 21,-20 20,-6 C19,0 9,2 0,1Z M0,1 C10,2 18,8 13,16 C9,20 3,12 0,4Z" fill="url(#wg2)"/></g>
+  <g class="wing wing-l"><path d="M0,-1 C5,-17 21,-20 20,-6 C19,0 9,2 0,1Z M0,1 C10,2 18,8 13,16 C9,20 3,12 0,4Z" fill="url(#wg2)"/></g>
+  <ellipse cx="0" cy="2" rx="1.6" ry="9" fill="#4a2c5e"/>
+</svg>
+
+<nav id="progress" class="progress" aria-label="Story progress" hidden>
+  <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+</nav>
+
+<header id="head" class="head" aria-live="polite">
+  <p id="eyebrow" class="eyebrow"></p>
+  <h2 id="ctitle" class="ctitle"></h2>
+</header>
+
+<div id="line" class="line" hidden>
+  <svg class="rope" aria-hidden="true"><path id="ropePath" pathLength="1"/></svg>
+</div>
+
+<p id="caption" class="caption" aria-live="polite"></p>
+
+<div id="actions" class="actions"></div>
+
+<section id="intro" class="intro">
+  <svg class="intro-fly" viewBox="-24 -24 48 48" aria-hidden="true">
+    <defs>
+      <radialGradient id="wg" cx="30%" cy="40%" r="80%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.5" stop-color="#ffb3d9"/>
+        <stop offset="1" stop-color="#b98cff"/>
+      </radialGradient>
+    </defs>
+    <g class="wing wing-r"><path d="M0,-1 C5,-17 21,-20 20,-6 C19,0 9,2 0,1Z M0,1 C10,2 18,8 13,16 C9,20 3,12 0,4Z" fill="url(#wg)"/></g>
+    <g class="wing wing-l"><path d="M0,-1 C5,-17 21,-20 20,-6 C19,0 9,2 0,1Z M0,1 C10,2 18,8 13,16 C9,20 3,12 0,4Z" fill="url(#wg)"/></g>
+    <ellipse cx="0" cy="2" rx="1.6" ry="9" fill="#4a2c5e"/>
+  </svg>
+  <p class="intro-for">a little story for</p>
+  <h1 class="intro-name">Priyanka</h1>
+  <p class="intro-sound">turn your sound on</p>
+  <p class="intro-tip">Tap anywhere on the screen, any time,<br>to see a little magic</p>
+  <button id="openBtn" class="btn btn-glow" type="button" disabled>Getting it ready…</button>
+</section>
+
+<div id="letter" class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+  <div id="petals" class="petals" aria-hidden="true"></div>
+  <div class="env-wrap">
+    <div class="env">
+      <div class="env-back"></div>
+      <div class="env-paper"><span>for Priyanka</span></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button id="sealBtn" class="seal" type="button" aria-label="Break the seal and open your letter">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.6 4.8c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.6 4.2 7C19.5 16.4 12 21 12 21z" fill="#ffd6e8"/></svg>
+      </button>
+    </div>
+    <p class="env-hint">tap the seal to open</p>
+  </div>
+  <article class="paper">
+    <button id="closeLetter" class="close" type="button" aria-label="Close letter">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="us" style="--i:0"><img id="letterImg" src="assets/us.jpg" alt="The two of us, smiling together"></figure>
+    <h2 id="letterTitle" style="--i:0">Dear Priyanka,</h2>
+    <p style="--i:1">I tried writing this a few times, and every version came out too serious. So here's the simple truth.</p>
+    <p style="--i:2">You make ordinary days feel like ones I want to remember. Like the day in this photo. It was such a beautiful day, and I still smile every time I think about it, mostly because I got to spend it right next to you.</p>
+    <p style="--i:3">So I made you a small sky of your own. Every butterfly in it is one tiny reason I'm glad you exist.</p>
+    <p style="--i:4">Happy birthday, cutie. I hope this year is gentle with you, full of laughter, and brings you all the things you quietly wish for.</p>
+    <p class="sign" style="--i:5">Yours, always <svg class="stamp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.6 4.8c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.6 4.2 7C19.5 16.4 12 21 12 21z"/></svg></p>
+    <button id="replayBtn" class="btn end-btn" type="button" style="--i:6">Start the story again</button>
+  </article>
+</div>
+
+<button id="soundBtn" class="sound" type="button" aria-label="Mute music" hidden>
+  <svg class="on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+  <svg class="off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+
+<script src="js/music.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>
